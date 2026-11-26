@@ -1,0 +1,284 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}DevDocs - Learn. Build. Share.{% endblock %}
+
+{% block body %}
+{% include 'home/_filters.html.twig' %}
+
+
+<style>
+    .hero {
+        padding: 100px 0 85px;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(79,140,255,0.18), transparent 65%),
+            var(--bg);
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 6vw, 68px);
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 25px 0;
+    }
+
+    .hero h1 span {
+        color: var(--blue);
+    }
+
+    .hero p {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 650px;
+        margin: 0 auto 30px;
+        line-height: 1.8;
+    }
+
+    .search-box {
+        max-width: 600px;
+        margin: 35px auto 0;
+        display: flex;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 7px;
+    }
+
+    .search-box input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: white;
+        padding: 12px;
+    }
+
+    .search-box input::placeholder {
+        color: #718096;
+    }
+
+    .tutorial-section {
+        padding: 80px 0;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        gap: 15px;
+    }
+
+    .tutorial-card .card-body {
+        padding: 25px;
+    }
+
+    .tutorial-meta {
+        border-top: 1px solid var(--border);
+        margin-top: 22px;
+        padding-top: 17px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .card-arrow {
+        color: var(--blue);
+        font-size: 20px;
+    }
+
+    .stats-section {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 35px 0;
+        background: var(--surface);
+    }
+
+    .stat-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .stat-label {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    @media(max-width: 576px) {
+        .hero {
+            padding: 65px 0;
+        }
+
+        .section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div class="container">
+
+        <span class="section-label">YOUR DEVELOPER KNOWLEDGE HUB</span>
+
+        <h1>
+            Learn. Build.<br>
+            <span>Share Knowledge.</span>
+        </h1>
+
+        <p>
+            Explore practical programming tutorials, discover new technologies,
+            and learn from a community of passionate developers.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#tutorials" class="btn btn-primary-custom btn-lg">
+                Explore Tutorials →
+            </a>
+
+            <a href="#" class="btn btn-outline-custom btn-lg">
+                Join Community
+            </a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search tutorials, technologies...">
+            <button class="btn btn-primary-custom">Search</button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Tutorials</div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Categories</div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Technologies & Tags</div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Contributors</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- LATEST TUTORIALS -->
+
+<section class="tutorial-section" id="tutorials">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">LEARN SOMETHING NEW</span>
+                <h2 class="fw-bold mt-2">Latest Tutorials</h2>
+                <p class="text-muted-custom mb-0">
+                    Discover the latest articles from our developer community.
+                </p>
+            </div>
+
+            <a href="#" class="btn btn-outline-custom">
+                View all tutorials →
+            </a>
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for tutorial in tutorials %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <article class="tutorial-card">
+
+    <a href="{{ path('app_tutorial_show', {slug: tutorial.slug}) }}"
+       class="text-decoration-none text-reset">
+
+        <div class="card-body">
+
+            <span class="category-badge">
+                {{ tutorial.category.name }}
+            </span>
+
+            <h5 class="card-title mt-4 mb-3">
+                {{ tutorial.title }}
+            </h5>
+
+            <p class="card-text">
+                {{ tutorial.content|slice(0, 130) }}...
+            </p>
+
+            <div class="mt-3">
+                {% for tag in tutorial.tags %}
+                    <span class="tag-badge">
+                        #{{ tag.name }}
+                    </span>
+                {% endfor %}
+            </div>
+
+            <div class="tutorial-meta">
+                <span>
+                    By {{ tutorial.author.pseudonyme }}
+                </span>
+
+                <span>
+                    {{ tutorial.createdAt|date('d M Y') }}
+                </span>
+            </div>
+
+            <div class="text-end mt-3 card-arrow">
+                Read tutorial →
+            </div>
+
+        </div>
+
+    </a>
+
+</article>
+
+
+
+                </div>
+
+            {% else %}
+
+                <div class="col-12 text-center py-5">
+                    <h4>No tutorials yet</h4>
+                    <p class="text-muted-custom">
+                        Be the first to share your knowledge!
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

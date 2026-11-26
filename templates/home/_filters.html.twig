@@ -1,0 +1,30 @@
+<div class="container my-4">
+    <form method="get" action="{{ path('app_home') }}" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label">Filter by category</label>
+            <select name="category" class="form-select">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if selectedCategory == category.id ~ '' %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">Filter by tag</label>
+            <select name="tag" class="form-select">
+                <option value="">All tags</option>
+                {% for tag in tags %}
+                    <option value="{{ tag.id }}" {% if selectedTag == tag.id ~ '' %}selected{% endif %}>
+                        {{ tag.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button class="btn btn-primary w-100">Filter</button>
+            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+</div>

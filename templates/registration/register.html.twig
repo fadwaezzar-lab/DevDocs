@@ -1,0 +1,144 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Account | DevDocs{% endblock %}
+
+{% block body %}
+
+<style>
+    .auth-section {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 70px 20px;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(79,140,255,0.12), transparent 65%),
+            var(--bg);
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 480px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px;
+    }
+
+    .auth-card h1 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .auth-description {
+        color: var(--muted);
+        margin-bottom: 30px;
+    }
+
+    .auth-card label {
+        color: white;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .auth-card input:not([type="checkbox"]) {
+        width: 100%;
+        padding: 12px 14px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: white;
+        margin-bottom: 18px;
+    }
+
+    .auth-card input:focus {
+        outline: none;
+        border-color: var(--blue);
+    }
+
+    .terms-row {
+        color: var(--muted);
+        margin: 15px 0 25px;
+    }
+
+    .terms-row label {
+        display: inline;
+        color: var(--muted);
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 25px;
+        color: var(--muted);
+    }
+
+    .auth-footer a {
+        color: var(--blue);
+        text-decoration: none;
+    }
+
+    @media(max-width: 576px) {
+        .auth-card {
+            padding: 25px;
+        }
+    }
+</style>
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="text-center mb-4">
+            <span class="section-label">JOIN THE COMMUNITY</span>
+            <h1 class="mt-3">Create Account</h1>
+            <p class="auth-description">
+                Start learning, building and sharing with developers.
+            </p>
+        </div>
+
+        {% for flash_error in app.flashes('verify_email_error') %}
+            <div class="alert alert-danger">{{ flash_error }}</div>
+        {% endfor %}
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm) }}
+
+            {{ form_row(registrationForm.pseudonyme, {
+                label: 'Username',
+                attr: {placeholder: 'Enter your username'}
+            }) }}
+
+            {{ form_row(registrationForm.email, {
+                label: 'Email Address',
+                attr: {placeholder: 'you@example.com'}
+            }) }}
+
+            {{ form_row(registrationForm.plainPassword.first, {
+                label: 'Password',
+                attr: {placeholder: 'Create a password'}
+            }) }}
+
+            {{ form_row(registrationForm.plainPassword.second, {
+                label: 'Confirm Password',
+                attr: {placeholder: 'Confirm your password'}
+            }) }}
+
+            <div class="terms-row">
+                {{ form_row(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom w-100 py-3">
+                Create Account →
+            </button>
+
+        {{ form_end(registrationForm) }}
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="#">Login</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

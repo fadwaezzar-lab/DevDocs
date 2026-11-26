@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Tutorial | DevDocs{% endblock %}
+
+{% block body %}
+
+<style>
+    .create-section {
+        padding: 70px 20px;
+        min-height: 80vh;
+        background: var(--bg);
+    }
+
+    .create-card {
+        max-width: 850px;
+        margin: auto;
+        padding: 40px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+    }
+
+    .create-card label {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .create-card input:not([type="checkbox"]),
+    .create-card textarea,
+    .create-card select {
+        width: 100%;
+        padding: 13px;
+        background: var(--bg);
+        color: white;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 22px;
+    }
+
+    .create-card input:focus,
+    .create-card textarea:focus,
+    .create-card select:focus {
+        outline: none;
+        border-color: var(--blue);
+    }
+
+    .create-card select option {
+        background: var(--surface);
+        color: white;
+    }
+
+    .tag-options {
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    .tag-options input {
+        margin-right: 8px;
+    }
+</style>
+
+<section class="create-section">
+    <div class="create-card">
+
+        <span class="section-label">SHARE YOUR KNOWLEDGE</span>
+
+        <h1 class="text-white mt-3 mb-2">Create a Tutorial</h1>
+
+        <p class="text-secondary mb-4">
+            Write something useful and share your knowledge with the community.
+        </p>
+
+        {{ form_start(form) }}
+
+            {{ form_row(form.title) }}
+            {{ form_row(form.slug) }}
+            {{ form_row(form.content) }}
+            {{ form_row(form.category) }}
+
+            <div class="tag-options">
+                {{ form_row(form.tags) }}
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom w-100 py-3">
+                Publish Tutorial →
+            </button>
+
+        {{ form_end(form) }}
+
+    </div>
+</section>
+
+{% endblock %}
